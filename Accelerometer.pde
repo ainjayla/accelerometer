@@ -12,7 +12,7 @@ String direction;
 void setup() {
   size (960, 640, P3D);
   frameRate(60);
-  port = new Serial(this, "/dev/cu.usbmodem140111", 9600);
+  port = new Serial(this, "/dev/cu.usbmodem145101", 9600);
   port.bufferUntil('\n');
 }
 
@@ -34,7 +34,7 @@ void draw() {
   box (386, 40, 200); // draw box
   textSize(25);
   fill(101, 198, 199);
-  text("RAE Gümnaasium", -183, 10, 101);
+  text("MURG", -183, 10, 101);
 }
 
 void serialEvent (Serial port) {
