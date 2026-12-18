@@ -5,14 +5,14 @@ import java.io.IOException;
 Serial port;
 
 String data = "";
-float roll, pitch, temperature, pressure, altitude, realAltitude, seaLevelPressure;
+float roll, pitch, temperature, pressure, altitude, realAltitude, seaLevelPressure, lat,  lon;
 int azimuth, bearing;
 String direction;
 
 void setup() {
   size (960, 640, P3D);
   frameRate(60);
-  port = new Serial(this, "/dev/cu.usbmodem145101", 9600);
+  port = new Serial(this, "/dev/cu.usbmodem1442201", 115200);
   port.bufferUntil('\n');
 }
 
@@ -21,8 +21,8 @@ void draw() {
   background(33);
   textSize(22);
   text("Accelerometer roll: " + roll + ", pitch: " + pitch
-    + "\nCompass azimuth: " + azimuth + "°, bearing: " + bearing + ", direction: " + direction
-    + "\nEnvironment temperature: " + temperature + " °C, pressure: " + pressure + " hPa, altitude: " + realAltitude + " m", -460, 240);
+    + "\nCompass azimuth: " + azimuth + "°, latitude: " + lat + ", longitude: " + lon
+    + "\nEnvironment temperature: " + temperature + " °C, pressure: " + pressure + " hPa, altitude: " + altitude + " m", -460, 240);
 
   // rotate the object
   rotateX(radians(roll));
@@ -34,7 +34,7 @@ void draw() {
   box (386, 40, 200); // draw box
   textSize(25);
   fill(101, 198, 199);
-  text("MURG", -183, 10, 101);
+  text("TBG", -183, 10, 101);
 }
 
 void serialEvent (Serial port) {
@@ -48,8 +48,8 @@ void serialEvent (Serial port) {
         roll = float(items[0]); // roll, pitch in degrees
         pitch = float(items[1]);
         azimuth = int(items[3]); // compass data
-        bearing = int(items[4]);
-        direction = items[5];
+        lat = float(items[4]);
+        lon = float(items[5]);
         temperature = float(items[6]); // environment data
         pressure = float(items[7]);
         altitude = float(items[8]);
